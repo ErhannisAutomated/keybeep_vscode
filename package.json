@@ -1,0 +1,65 @@
+{
+  "name": "vscode-keybeep",
+  "displayName": "KeyBeep",
+  "description": "Accessibility tool that sends editor keystrokes and text to keybeep as audible tones",
+  "version": "0.1.0",
+  "publisher": "keybeep",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Accessibility"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "keybeep.readLine",
+        "title": "KeyBeep: Read Current Line"
+      },
+      {
+        "command": "keybeep.readSurrounding",
+        "title": "KeyBeep: Read Surrounding Characters"
+      },
+      {
+        "command": "keybeep.toggleEcho",
+        "title": "KeyBeep: Toggle Keystroke Echo"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "keybeep.readLine",
+        "key": "ctrl+shift+l",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "keybeep.readSurrounding",
+        "key": "ctrl+shift+k",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "keybeep.toggleEcho",
+        "key": "ctrl+shift+m",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "KeyBeep",
+      "properties": {
+        "keybeep.socketPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to keybeep Unix socket. Defaults to $XDG_RUNTIME_DIR/keybeep.sock or /tmp/keybeep.sock"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc",
+    "watch": "tsc -watch"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  }
+}
